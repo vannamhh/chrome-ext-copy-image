@@ -1,0 +1,114 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                  SMART COPY - QUICK REFERENCE                 ║
+║                         Version 1.1.0                         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🚀 LOAD EXTENSION                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1. chrome://extensions/
+  2. Enable "Developer mode"
+  3. Click "Load unpacked"
+  4. Select: /Users/hoangnam/LocalSites/addon/copy
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ⌨️  3 CÁCH SỬ DỤNG                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ① KEYBOARD SHORTCUT (Nhanh nhất):
+     macOS:   Cmd + Shift + C
+     Windows: Ctrl + Shift + C
+
+  ② CONTEXT MENU (Chuột phải):
+     Select → Right Click → "Smart Copy"
+
+  ③ POPUP (Click icon):
+     Select → Click extension icon → Click button
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ✨ TÍNH NĂNG                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  ✅ Copy text với format (bold, italic, colors...)
+  ✅ Hình ảnh → Link text (URL)
+  ✅ Giữ đúng layout và vị trí
+  ✅ Tương thích Google Docs, Word, Gmail...
+  ✅ Thông báo trực quan
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🧪 TEST                                                      ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  1. Mở file: test.html
+  2. Select section "4.1. Demo thực tế"
+  3. Copy: Cmd+Shift+C / Ctrl+Shift+C
+  4. Paste vào Google Docs: Cmd+V / Ctrl+V
+  5. ✅ Check: Hình ảnh thành link text!
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🔄 RELOAD EXTENSION                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  chrome://extensions/ → Find extension → Click ↻ (reload)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📖 DOCUMENTATION                                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  📄 README.md        - Hướng dẫn đầy đủ
+  📄 INSTALLATION.md  - Quick start
+  📄 CHANGELOG.md     - Version history
+  📄 RELOAD.md        - Reload instructions
+  📄 SUMMARY.md       - Project overview
+  🧪 test.html        - Test page
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ⚠️  TROUBLESHOOTING                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  Problem: Extension không hoạt động
+  → Reload extension (chrome://extensions/)
+  → Refresh tab hiện tại (F5)
+
+  Problem: Không copy được
+  → Đảm bảo đã SELECT text trước
+  → Kiểm tra Console (F12) có lỗi không
+
+  Problem: Format bị mất
+  → Paste với Cmd+V / Ctrl+V (KHÔNG dùng Shift+V)
+  → Đảm bảo app đích hỗ trợ HTML paste
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 📊 FILES STRUCTURE                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  manifest.json     - Extension config
+  content.js        - Main logic (img → link)
+  background.js     - Context menu
+  popup.html/js     - UI
+  icons/            - SVG icon
+  *.md              - Documentation
+  test.html         - Test page
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 🎯 VÍ DỤ OUTPUT                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  INPUT (Website):
+    Text trước hình
+    [IMAGE]
+    Text sau hình
+
+  OUTPUT (Google Docs):
+    Text trước hình
+    
+    https://example.com/image.jpg
+    
+    Text sau hình
+
+  ✅ Perfect! Hình ảnh thành link text!
+
+╔═══════════════════════════════════════════════════════════════╗
+║                    🚀 READY TO USE!                          ║
+╚═══════════════════════════════════════════════════════════════╝

@@ -1,0 +1,42 @@
+# Node modules (nếu có)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Build outputs (nếu có)
+dist/
+build/
+
+# Chrome extension specific
+*.crx
+*.pem
+
+# PNG icons (có thể generate lại)
+# icons/*.png
+
+# Test files
+test-output/
