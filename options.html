@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Copy - Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 25px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border-left: 4px solid #667eea;
+    }
+
+    .section h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .section p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      border-color: #667eea;
+      box-shadow: 0 2px 8px rgba(102,126,234,0.15);
+    }
+
+    .option-info {
+      flex: 1;
+    }
+
+    .option-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .option-desc {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Custom Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+      margin-left: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    .keyboard-section {
+      background: #fff3cd;
+      border-left-color: #ffc107;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 4px 8px;
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+      font-weight: bold;
+      color: #667eea;
+      margin: 0 4px;
+      box-shadow: 0 2px 0 #ddd;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(102,126,234,0.3);
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d0d0d0;
+    }
+
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .example {
+      margin-top: 15px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border: 1px dashed #667eea;
+    }
+
+    .example-title {
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .example-content {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #d63384;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Smart Copy - Settings</h1>
+    <p class="subtitle">Tùy chỉnh cách extension hoạt động</p>
+
+    <!-- Image Format Section -->
+    <div class="section">
+      <h2>🖼️ Định dạng hình ảnh</h2>
+      <p>Chọn cách hiển thị hình ảnh khi paste vào Google Docs</p>
+
+      <div class="option">
+        <div class="option-info">
+          <div class="option-title">Link text thuần (Plain URL)</div>
+          <div class="option-desc">Hình ảnh hiển thị dưới dạng text URL: https://example.com/image.jpg</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="useLinkText" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="example">
+        <div class="example-title">📝 Ví dụ output:</div>
+        <div class="example-content">
+          <strong>Khi BẬT (Plain URL):</strong><br>
+          <code class="code">https://example.com/image.jpg</code><br><br>
+          
+          <strong>Khi TẮT (Hyperlink):</strong><br>
+          <code class="code">&lt;a href="https://example.com/image.jpg"&gt;Image&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcut Section -->
+    <div class="section keyboard-section">
+      <h2>⌨️ Phím tắt</h2>
+      <p>Phím tắt mặc định: <span class="kbd">Alt</span> + <span class="kbd">Shift</span> + <span class="kbd">C</span></p>
+      
+      <div class="example">
+        <div class="example-title">🔧 Cách thay đổi phím tắt:</div>
+        <div class="example-content">
+          1. Vào <code class="code">chrome://extensions/shortcuts</code><br>
+          2. Tìm "Smart Copy - Copy với Format"<br>
+          3. Click vào ô phím tắt và nhấn tổ hợp phím mới<br>
+          4. Click "OK" để lưu<br><br>
+          
+          <strong>💡 Gợi ý:</strong> Dùng <span class="kbd">Alt+C</span> hoặc <span class="kbd">Ctrl+Shift+X</span> để tránh conflict
+        </div>
+      </div>
+    </div>
+
+    <!-- Save/Reset Buttons -->
+    <div class="button-group">
+      <button id="saveBtn" class="btn-primary">💾 Lưu cài đặt</button>
+      <button id="resetBtn" class="btn-secondary">🔄 Khôi phục mặc định</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -3,6 +3,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   const copyBtn = document.getElementById('copyBtn');
   const statusDiv = document.getElementById('status');
+  const useLinkTextToggle = document.getElementById('useLinkTextToggle');
+  const openSettingsLink = document.getElementById('openSettings');
+
+  // Load settings
+  loadSettings();
 
   // Xử lý khi click nút Copy
   copyBtn.addEventListener('click', () => {
@@ -33,27 +38,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Hàm hiển thị trạng thái
-  function showStatus(message, type) {
-    statusDiv.textContent = message;
-    statusDiv.className = `status ${type}`;
-    statusDiv.style.display = 'block';
-  }
+  // Toggle change handler
+  useLinkTextToggle.addEventListener('change', () => {
+    const useLinkText = useLinkTextToggle.checked;
+    chrome.storage.sync.set({ useLinkText }, () => {
+      showStatus('✅ Đã cập nhật!', 'success');
+    });
+  });
 
-  // Kiểm tra xem có nội dung nào được chọn không
-  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    if (tabs[0]) {
-      chrome.tabs.sendMessage(tabs[0].id, { action: 'checkSelection' }, (response) => {
-        if (!response || !response.hasSelection) {
-          copyBtn.disabled = true;
-          copyBtn.textContent = '⚠️ Hãy chọn nội dung trước';
-          copyBtn.style.opacity = '0.6';
-          copyBtn.style.cursor = 'not-allowed';
-        }
-      });
-    }
+  // Open settings page
+  openSettingsLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.runtime.openOptionsPage();
   });
 });
+
+// Load settings từ storage
+function loadSettings() {
+  chrome.storage.sync.get(['useLinkText'], (result) => {
+    const useLinkText = result.useLinkText !== undefined ? result.useLinkText : true;
+    document.getElementById('useLinkTextToggle').checked = useLinkText;
+  });
+}
+
+// Hàm hiển thị trạng thái
+function showStatus(message, type) {
+  const statusDiv = document.getElementById('status');
+  statusDiv.textContent = message;
+  statusDiv.className = `status ${type}`;
+  statusDiv.style.display = 'block';
+  
+  setTimeout(() => {
+    statusDiv.style.display = 'none';
+  }, 2000);
+}
 
 // Thêm keyboard shortcut trong popup
 document.addEventListener('keydown', (e) => {

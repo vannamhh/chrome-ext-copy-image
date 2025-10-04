@@ -1,4 +1,13 @@
-# 🎯 Smart Copy Extension
+# 🎯## ✨ Tính năng
+
+- ✅ **Copy với format HTML**: Giữ nguyên định dạng text (bold, italic, headings, lists...)
+- 🔗 **Hình ảnh linh hoạt**: Chọn Plain URL hoặc Hyperlink (tùy chọn trong settings)
+- 📐 **Giữ đúng vị trí**: Text và link được sắp xếp chính xác như trang gốc
+- 📋 **Tương thích Google Docs**: Dán trực tiếp vào Google Docs, Word, Gmail...
+- ⌨️ **Phím tắt tùy chỉnh**: Mặc định `Alt+Shift+C` - Có thể thay đổi!
+- 🖱️ **Context menu**: Click chuột phải để copy nhanh
+- ⚙️ **Settings page**: Tùy chỉnh định dạng hình ảnh
+- 🎨 **Giao diện đẹp**: Popup hiện đại với quick togglepy Extension
 
 Extension Chrome giúp copy nội dung được chọn trên trang web với định dạng HTML đầy đủ, bao gồm cả hình ảnh (giữ link gốc), cho phép dán trực tiếp vào Google Docs và các ứng dụng khác.
 
@@ -14,7 +23,7 @@ Extension Chrome giúp copy nội dung được chọn trên trang web với đ�
 
 ## 📦 Cài đặt
 
-### Cách 1: Load extension ở chế độ Developer (Khuyến nghị để test)
+### Load extension ở chế độ Developer (Khuyến nghị để test)
 
 1. Mở Chrome và truy cập: `chrome://extensions/`
 2. Bật **Developer mode** (góc trên bên phải)
@@ -22,35 +31,26 @@ Extension Chrome giúp copy nội dung được chọn trên trang web với đ�
 4. Chọn thư mục chứa extension này
 5. Extension sẽ xuất hiện trong toolbar!
 
-### Cách 2: Tạo icon PNG (Optional)
-
-Nếu bạn muốn icon PNG thay vì SVG, chạy lệnh sau:
-
-```bash
-# Cài đặt ImageMagick hoặc sharp
-npm install -g sharp-cli
-
-# Convert SVG to PNG
-sharp -i icons/icon128.svg -o icons/icon128.png resize 128 128
-sharp -i icons/icon128.svg -o icons/icon48.png resize 48 48
-sharp -i icons/icon128.svg -o icons/icon16.png resize 16 16
-```
-
-Hoặc sử dụng online tool: https://svgtopng.com/
 
 ## 🚀 Cách sử dụng
 
-### Phương pháp 1: Context Menu (Chuột phải)
-1. Chọn (select) nội dung trên bất kỳ trang web nào
-2. Click chuột phải
-3. Chọn **"Smart Copy (giữ format + hình ảnh)"**
-4. Dán vào Google Docs hoặc ứng dụng bất kỳ!
-
-### Phương pháp 2: Keyboard Shortcut
+### Phương pháp 1: Keyboard Shortcut (Nhanh nhất)
 1. Chọn nội dung
-2. Nhấn `Ctrl+Shift+C` (Windows/Linux) hoặc `Cmd+Shift+C` (Mac)
+2. Nhấn `Alt+Shift+C` (mặc định - có thể tùy chỉnh)
 3. Thông báo sẽ hiện lên xác nhận copy thành công
 4. Dán vào nơi cần thiết!
+
+**💡 Tùy chỉnh phím tắt:**
+- Vào `chrome://extensions/shortcuts`
+- Tìm "Smart Copy - Copy với Format"
+- Click vào ô phím tắt và nhấn tổ hợp mới
+- Gợi ý: `Alt+C`, `Ctrl+Shift+X`, `Alt+Shift+V`...
+
+### Phương pháp 2: Context Menu (Chuột phải)
+1. Chọn (select) nội dung trên bất kỳ trang web nào
+2. Click chuột phải
+3. Chọn **"Smart Copy (format + ảnh → link)"**
+4. Dán vào Google Docs hoặc ứng dụng bất kỳ!
 
 ### Phương pháp 3: Popup Extension
 1. Chọn nội dung
@@ -60,11 +60,17 @@ Hoặc sử dụng online tool: https://svgtopng.com/
 
 ## 🎨 Tính năng nâng cao
 
-### Xử lý hình ảnh
-- Tự động lấy URL gốc của hình ảnh (`src` attribute)
-- Thay thế thẻ `<img>` bằng **link text thuần**
-- Khi dán vào Google Docs, hình ảnh sẽ hiện dưới dạng text URL
-- Dễ dàng chỉnh sửa hoặc giữ lại link để tham khảo
+### Xử lý hình ảnh (Có 2 chế độ)
+- **Mode 1 - Plain URL** (Mặc định):
+  - Thay thế `<img>` bằng link text thuần
+  - Output: `https://example.com/image.jpg`
+  
+- **Mode 2 - Hyperlink**:
+  - Thay thế `<img>` bằng `<a>` tag
+  - Output: `<a href="url">Image</a>`
+  - Khi paste vào Docs sẽ thành link có thể click
+
+**Tùy chỉnh:** Click icon extension → Toggle "Link text thuần" hoặc vào Options page
 
 ### Xử lý HTML
 - Giữ nguyên cấu trúc DOM
@@ -102,14 +108,19 @@ smart-copy-extension/
 ## 🔧 Cấu hình & Tùy chỉnh
 
 ### Thay đổi keyboard shortcut
-Hiện tại: `Ctrl+Shift+C` / `Cmd+Shift+C`
+Mặc định: `Alt+Shift+C`
 
-Để thay đổi, sửa trong `content.js`:
-```javascript
-if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'C') {
-  // Thay 'C' thành phím khác
-}
-```
+**Cách thay đổi (Không cần code!):**
+1. Vào `chrome://extensions/shortcuts`
+2. Tìm "Smart Copy - Copy với Format"
+3. Click vào ô phím tắt
+4. Nhấn tổ hợp phím mới của bạn
+5. Click "OK"
+
+**Lý do thay đổi mặc định:**
+- `Cmd+Shift+C` / `Ctrl+Shift+C` conflict với DevTools
+- `Alt+Shift+C` ít conflict hơn
+- Bạn có thể chọn bất kỳ phím nào!
 
 ### Thay đổi text context menu
 Sửa trong `background.js`:
@@ -155,20 +166,29 @@ Sửa style trong `content.js` tại hàm `showNotification()`.
 
 ## 🔄 Updates & Improvements
 
-### Version 1.0.0 (Current)
+### Version 1.2.0 (Current)
+- ✅ **Phím tắt tùy chỉnh** (Alt+Shift+C mặc định)
+- ✅ **Settings page** với options
+- ✅ **2 chế độ hình ảnh**: Plain URL hoặc Hyperlink
+- ✅ **Quick toggle** trong popup
+- ✅ Chrome Storage API integration
+- ✅ Keyboard commands API
+
+### Version 1.1.0
 - ✅ Copy nội dung với format HTML
-- ✅ Hỗ trợ hình ảnh với link gốc
+- ✅ Hình ảnh → Link text
 - ✅ Context menu integration
-- ✅ Keyboard shortcut
 - ✅ Popup UI
-- ✅ Thông báo trực quan
+
+### Version 1.0.0
+- ✅ Initial release
 
 ### Planned Features
-- [ ] Tùy chọn convert hình ảnh sang base64
 - [ ] Lưu lịch sử copy
 - [ ] Export to Markdown
 - [ ] Custom styles cho paste
 - [ ] Batch copy multiple selections
+- [ ] Multi-language support
 
 ## 📄 License
 

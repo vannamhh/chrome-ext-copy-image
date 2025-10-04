@@ -1,4 +1,63 @@
-# 📝 CHANGELOG - Image to Link Text Feature
+# 📝 CHANGELOG
+
+## Version 1.2.0 (4 October 2025)
+
+### 🎉 Tính năng mới chính:
+
+#### 1. ⌨️ Phím tắt tùy chỉnh (Customizable Keyboard Shortcuts)
+- **Thay đổi:** `Cmd+Shift+C` → `Alt+Shift+C` (mặc định mới)
+- **Lý do:** Tránh conflict với Chrome DevTools
+- **Tùy chỉnh:** Vào `chrome://extensions/shortcuts` để đổi phím bất kỳ
+- **Implementation:** Sử dụng Chrome Commands API trong manifest
+
+#### 2. 🔗 Tùy chọn định dạng hình ảnh (Image Format Options)
+- **Mode 1 - Plain URL** (Mặc định):
+  ```
+  https://example.com/image.jpg
+  ```
+- **Mode 2 - Hyperlink**:
+  ```html
+  <a href="https://example.com/image.jpg">Image</a>
+  ```
+- **Toggle:** Bật/tắt ngay trong popup hoặc settings page
+
+#### 3. ⚙️ Settings/Options Page
+- Trang cài đặt chuyên nghiệp
+- Toggle switches với animation
+- Hướng dẫn chi tiết
+- Link nhanh đến keyboard shortcuts config
+- Auto-save settings
+
+#### 4. 💾 Chrome Storage Integration
+- Lưu preferences với `chrome.storage.sync`
+- Settings đồng bộ across devices
+- Persistent configuration
+
+### 📁 Files mới:
+- `options.html` - Settings page UI
+- `options.js` - Settings logic
+
+### 🔄 Files đã cập nhật:
+- `manifest.json` - Version 1.2.0, thêm commands, storage permission
+- `content.js` - Hỗ trợ 2 chế độ image format, async settings
+- `background.js` - Xử lý keyboard commands, init default settings
+- `popup.html` - Thêm quick toggle switch
+- `popup.js` - Load/save settings, link to options page
+- `README.md` - Documentation cập nhật
+- `INSTALLATION.md` - Hướng dẫn mới
+
+### 🎨 UX Improvements:
+- Quick toggle trong popup để switch nhanh
+- Link "Cài đặt chi tiết" trong popup
+- Visual feedback khi thay đổi settings
+- Professional settings page design
+
+### 🐛 Bug Fixes:
+- Fixed async issue với getSelectedHTMLWithImages()
+- Removed duplicate message listeners
+- Improved error handling
+
+---
 
 ## Version 1.1.0 (3 October 2025)
 

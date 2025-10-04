@@ -1,6 +1,6 @@
 ╔═══════════════════════════════════════════════════════════════╗
 ║                  SMART COPY - QUICK REFERENCE                 ║
-║                         Version 1.1.0                         ║
+║                         Version 1.2.0                         ║
 ╚═══════════════════════════════════════════════════════════════╝
 
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -17,8 +17,9 @@
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
   ① KEYBOARD SHORTCUT (Nhanh nhất):
-     macOS:   Cmd + Shift + C
-     Windows: Ctrl + Shift + C
+     Mặc định: Alt + Shift + C
+     
+     💡 TÙY CHỈNH: chrome://extensions/shortcuts
 
   ② CONTEXT MENU (Chuột phải):
      Select → Right Click → "Smart Copy"
@@ -31,9 +32,11 @@
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
   ✅ Copy text với format (bold, italic, colors...)
-  ✅ Hình ảnh → Link text (URL)
+  ✅ Hình ảnh → Plain URL hoặc Hyperlink (tùy chọn!)
   ✅ Giữ đúng layout và vị trí
   ✅ Tương thích Google Docs, Word, Gmail...
+  ✅ Phím tắt tùy chỉnh (tránh conflict)
+  ✅ Settings page đầy đủ
   ✅ Thông báo trực quan
 
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -42,9 +45,23 @@
 
   1. Mở file: test.html
   2. Select section "4.1. Demo thực tế"
-  3. Copy: Cmd+Shift+C / Ctrl+Shift+C
+  3. Copy: Alt+Shift+C (hoặc phím tắt của bạn)
   4. Paste vào Google Docs: Cmd+V / Ctrl+V
-  5. ✅ Check: Hình ảnh thành link text!
+  5. ✅ Check: Hình ảnh theo settings!
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ⚙️  SETTINGS                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  📍 Quick Toggle:
+     Click icon → Toggle "Link text thuần"
+
+  📍 Settings Page:
+     Right click icon → Options
+     hoặc chrome://extensions/ → Details → Extension options
+
+  📍 Keyboard Shortcuts:
+     chrome://extensions/shortcuts
 
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ 🔄 RELOAD EXTENSION                                          ┃

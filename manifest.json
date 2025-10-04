@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Smart Copy - Copy với Format",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Copy nội dung được chọn với format, hình ảnh chuyển thành link text để dán vào Google Docs",
   "permissions": [
     "activeTab",
     "contextMenus",
-    "clipboardWrite"
+    "clipboardWrite",
+    "storage"
   ],
   "background": {
     "service_worker": "background.js"
@@ -20,7 +21,17 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_icon": "icons/icon128.svg"
+    "default_icon": "icons/icon128.png"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "smart-copy": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "Copy nội dung với format (có thể tùy chỉnh)"
+    }
   },
   "icons": {
     "128": "icons/icon128.svg"

@@ -1,4 +1,4 @@
-// Background script để xử lý context menu và điều phối các actions
+// Background script để xử lý context menu, keyboard shortcuts và điều phối các actions
 
 // Tạo context menu khi extension được cài đặt
 chrome.runtime.onInstalled.addListener(() => {
@@ -8,7 +8,43 @@ chrome.runtime.onInstalled.addListener(() => {
     contexts: ['selection']
   });
   
+  // Set default settings
+  chrome.storage.sync.get(['useLinkText'], (result) => {
+    if (result.useLinkText === undefined) {
+      chrome.storage.sync.set({ useLinkText: true });
+    }
+  });
+  
   console.log('Smart Copy Extension đã được cài đặt!');
+});
+
+// Xử lý keyboard command
+chrome.commands.onCommand.addListener((command) => {
+  if (command === 'smart-copy') {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]) {
+        chrome.tabs.sendMessage(tabs[0].id, { 
+          action: 'copySelection',
+          showNotification: true // Hiển thị notification cho keyboard shortcut
+        }, (response) => {
+          if (chrome.runtime.lastError) {
+            console.error('Lỗi:', chrome.runtime.lastError.message);
+            return;
+          }
+          
+          if (response && response.success) {
+            // Badge success indicator
+            chrome.action.setBadgeText({ text: '✓', tabId: tabs[0].id });
+            chrome.action.setBadgeBackgroundColor({ color: '#4CAF50', tabId: tabs[0].id });
+            
+            setTimeout(() => {
+              chrome.action.setBadgeText({ text: '', tabId: tabs[0].id });
+            }, 2000);
+          }
+        });
+      }
+    });
+  }
 });
 
 // Xử lý khi người dùng click vào context menu

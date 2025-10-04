@@ -1,7 +1,22 @@
 // Content script để xử lý việc copy nội dung được chọn
 
-// Hàm lấy HTML của nội dung được chọn và chuyển hình ảnh thành link text
-function getSelectedHTMLWithImages() {
+// Lấy settings từ storage
+async function getSettings() {
+  const defaults = {
+    useLinkText: true, // false = hyperlink, true = plain text link
+  };
+  
+  try {
+    const result = await chrome.storage.sync.get(['useLinkText']);
+    return { ...defaults, ...result };
+  } catch (error) {
+    console.error('Error loading settings:', error);
+    return defaults;
+  }
+}
+
+// Hàm lấy HTML của nội dung được chọn và xử lý hình ảnh
+async function getSelectedHTMLWithImages() {
   const selection = window.getSelection();
   
   if (!selection.rangeCount) {
@@ -18,17 +33,36 @@ function getSelectedHTMLWithImages() {
     container.appendChild(clonedContent);
   }
 
-  // Xử lý các hình ảnh - thay thế bằng link text thuần
+  // Lấy settings để xác định cách xử lý hình ảnh
+  const settings = await getSettings();
+  
+  // Xử lý các hình ảnh
   const images = container.querySelectorAll('img');
   images.forEach(img => {
     // Lấy URL gốc của hình ảnh
     const originalSrc = img.src;
+    const altText = img.alt || 'Image';
     
-    // Tạo text node chứa link (thêm line break trước và sau để tách biệt)
-    const linkText = document.createTextNode('\n\n' + originalSrc + '\n\n');
-    
-    // Thay thế img tag bằng text node
-    img.parentNode.replaceChild(linkText, img);
+    if (settings.useLinkText) {
+      // Mode 1: Plain text link (như hiện tại)
+      const linkText = document.createTextNode('\n\n' + originalSrc + '\n\n');
+      img.parentNode.replaceChild(linkText, img);
+    } else {
+      // Mode 2: Hyperlink <a> tag
+      const link = document.createElement('a');
+      link.href = originalSrc;
+    //   link.textContent = altText || originalSrc;
+      link.textContent = originalSrc;
+      link.target = '_blank';
+      
+      // Wrap trong paragraph với line breaks
+      const wrapper = document.createElement('p');
+      wrapper.appendChild(document.createElement('br'));
+      wrapper.appendChild(link);
+      wrapper.appendChild(document.createElement('br'));
+      
+      img.parentNode.replaceChild(wrapper, img);
+    }
   });
 
   // Xử lý background images
@@ -54,7 +88,7 @@ function getSelectedHTMLWithImages() {
 
 // Hàm copy nội dung vào clipboard với format HTML
 async function copySelectionToClipboard() {
-  const selectedHTML = getSelectedHTMLWithImages();
+  const selectedHTML = await getSelectedHTMLWithImages();
   const selectedText = window.getSelection().toString();
 
   if (!selectedHTML && !selectedText) {
@@ -95,28 +129,19 @@ async function copySelectionToClipboard() {
   }
 }
 
-// Lắng nghe message từ background script
+// Lắng nghe message từ background script hoặc keyboard shortcut
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'copySelection') {
     copySelectionToClipboard().then(result => {
       sendResponse(result);
-    });
-    return true; // Giữ message channel mở cho async response
-  }
-});
-
-// Thêm keyboard shortcut (Ctrl+Shift+C hoặc Cmd+Shift+C)
-document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'C') {
-    e.preventDefault();
-    copySelectionToClipboard().then(result => {
-      if (result.success) {
-        // Hiển thị thông báo tạm thời
+      // Hiển thị thông báo nếu được request từ keyboard shortcut
+      if (request.showNotification && result.success) {
         showNotification(result.message, 'success');
-      } else {
+      } else if (request.showNotification && !result.success) {
         showNotification(result.message, 'error');
       }
     });
+    return true; // Giữ message channel mở cho async response
   }
 });
 
