@@ -61,4 +61,4 @@ Hoang Nam (https://github.com/vannamhh)
 
 ## License
 
-Free to use and modify. No attribution required.
+MIT. See [LICENSE](LICENSE).
