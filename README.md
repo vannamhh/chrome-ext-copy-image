@@ -1,207 +1,64 @@
-# 🎯## ✨ Tính năng
+# Smart Copy
 
-- ✅ **Copy với format HTML**: Giữ nguyên định dạng text (bold, italic, headings, lists...)
-- 🔗 **Hình ảnh linh hoạt**: Chọn Plain URL hoặc Hyperlink (tùy chọn trong settings)
-- 📐 **Giữ đúng vị trí**: Text và link được sắp xếp chính xác như trang gốc
-- 📋 **Tương thích Google Docs**: Dán trực tiếp vào Google Docs, Word, Gmail...
-- ⌨️ **Phím tắt tùy chỉnh**: Mặc định `Alt+Shift+C` - Có thể thay đổi!
-- 🖱️ **Context menu**: Click chuột phải để copy nhanh
-- ⚙️ **Settings page**: Tùy chỉnh định dạng hình ảnh
-- 🎨 **Giao diện đẹp**: Popup hiện đại với quick togglepy Extension
+A Chrome extension that copies selected web content as HTML and replaces each image with its URL, for people who move web content into Google Docs or another rich text editor.
 
-Extension Chrome giúp copy nội dung được chọn trên trang web với định dạng HTML đầy đủ, bao gồm cả hình ảnh (giữ link gốc), cho phép dán trực tiếp vào Google Docs và các ứng dụng khác.
+## Features
 
-## ✨ Tính năng
+- Copies the selection as HTML, including headings, lists, tables, links and inline styles, with a plain text version alongside it.
+- Replaces each image with its address, in the same place in the text, as plain text or as a clickable link.
+- Turns relative link addresses into full URLs.
+- Works from a keyboard shortcut, the right-click menu or the toolbar popup.
+- Saves the image setting with Chrome sync storage.
 
-- ✅ **Copy với format HTML**: Giữ nguyên định dạng text (bold, italic, headings, lists...)
-- � **Hình ảnh → Link text**: Tự động chuyển hình ảnh thành link URL thuần (không phải thẻ img)
-- 📐 **Giữ đúng vị trí**: Text và link được sắp xếp chính xác như trang gốc
-- 📋 **Tương thích Google Docs**: Dán trực tiếp vào Google Docs, Word, Gmail...
-- ⌨️ **Keyboard shortcut**: `Ctrl+Shift+C` (Windows) hoặc `Cmd+Shift+C` (Mac)
-- 🖱️ **Context menu**: Click chuột phải để copy nhanh
-- 🎨 **Giao diện đẹp**: Popup hiện đại với thông báo trực quan
+The extension's interface is in Vietnamese.
 
-## 📦 Cài đặt
+## Requirements
 
-### Load extension ở chế độ Developer (Khuyến nghị để test)
+- Google Chrome
 
-1. Mở Chrome và truy cập: `chrome://extensions/`
-2. Bật **Developer mode** (góc trên bên phải)
-3. Click **Load unpacked**
-4. Chọn thư mục chứa extension này
-5. Extension sẽ xuất hiện trong toolbar!
+## Installation
 
+1. Download or clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the repository folder.
+4. Reload any tab that was already open.
 
-## 🚀 Cách sử dụng
+There is no build step.
 
-### Phương pháp 1: Keyboard Shortcut (Nhanh nhất)
-1. Chọn nội dung
-2. Nhấn `Alt+Shift+C` (mặc định - có thể tùy chỉnh)
-3. Thông báo sẽ hiện lên xác nhận copy thành công
-4. Dán vào nơi cần thiết!
+## Usage
 
-**💡 Tùy chỉnh phím tắt:**
-- Vào `chrome://extensions/shortcuts`
-- Tìm "Smart Copy - Copy với Format"
-- Click vào ô phím tắt và nhấn tổ hợp mới
-- Gợi ý: `Alt+C`, `Ctrl+Shift+X`, `Alt+Shift+V`...
+Select content on a page, then use one of these:
 
-### Phương pháp 2: Context Menu (Chuột phải)
-1. Chọn (select) nội dung trên bất kỳ trang web nào
-2. Click chuột phải
-3. Chọn **"Smart Copy (format + ảnh → link)"**
-4. Dán vào Google Docs hoặc ứng dụng bất kỳ!
+- Press `Alt+Shift+C`. A short message on the page confirms the copy.
+- Right-click the selection and choose **Smart Copy (format + ảnh → link)**.
+- Click the extension icon, then **Copy nội dung đã chọn** (Copy selected content).
 
-### Phương pháp 3: Popup Extension
-1. Chọn nội dung
-2. Click vào icon extension trên toolbar
-3. Click nút **"Copy nội dung đã chọn"**
-4. Popup sẽ tự động đóng sau khi copy thành công
+Paste into your editor with the normal paste command, not "paste without formatting". You can change the shortcut at `chrome://extensions/shortcuts`.
 
-## 🎨 Tính năng nâng cao
+### Image format
 
-### Xử lý hình ảnh (Có 2 chế độ)
-- **Mode 1 - Plain URL** (Mặc định):
-  - Thay thế `<img>` bằng link text thuần
-  - Output: `https://example.com/image.jpg`
-  
-- **Mode 2 - Hyperlink**:
-  - Thay thế `<img>` bằng `<a>` tag
-  - Output: `<a href="url">Image</a>`
-  - Khi paste vào Docs sẽ thành link có thể click
+Use the **Link text thuần** (Plain text link) switch in the popup or on the options page:
 
-**Tùy chỉnh:** Click icon extension → Toggle "Link text thuần" hoặc vào Options page
+| Switch | Result for each image |
+| --- | --- |
+| On (default) | `https://example.com/image.jpg` as text |
+| Off | A link to the image, with the URL as its text |
 
-### Xử lý HTML
-- Giữ nguyên cấu trúc DOM
-- Bảo toàn tất cả inline styles
-- Giữ nguyên links (`<a>` tags)
-- Hỗ trợ background images
-- Bảo toàn lists, tables, và các elements phức tạp
+### Good to know
 
-### Format tương thích
-- ✅ Google Docs
-- ✅ Microsoft Word Online
-- ✅ Gmail
-- ✅ Notion
-- ✅ WordPress
-- ✅ Medium
-- ✅ Các text editor hỗ trợ rich text
+- Styles that come from the page's stylesheets are not copied, only inline styles.
+- Image URLs are in the HTML version only. The plain text version leaves them out.
+- When Chrome does not allow the page to write HTML to the clipboard, for example on a site without HTTPS, only plain text is copied.
+- The extension does not run on Chrome's own pages, such as `chrome://extensions`.
 
-## 📁 Cấu trúc thư mục
+## Changelog
 
-```
-smart-copy-extension/
-├── manifest.json          # Cấu hình extension
-├── background.js          # Service worker (xử lý context menu)
-├── content.js            # Content script (xử lý copy)
-├── popup.html            # Giao diện popup
-├── popup.js              # Logic popup
-├── icons/                # Thư mục chứa icons
-│   ├── icon16.png       # Icon 16x16
-│   ├── icon48.png       # Icon 48x48
-│   ├── icon128.png      # Icon 128x128
-│   └── icon128.svg      # Icon vector (source)
-└── README.md            # File này
-```
+The current version is 1.2.0. See [CHANGELOG.md](CHANGELOG.md).
 
-## 🔧 Cấu hình & Tùy chỉnh
+## Author
 
-### Thay đổi keyboard shortcut
-Mặc định: `Alt+Shift+C`
+Hoang Nam (https://github.com/vannamhh)
 
-**Cách thay đổi (Không cần code!):**
-1. Vào `chrome://extensions/shortcuts`
-2. Tìm "Smart Copy - Copy với Format"
-3. Click vào ô phím tắt
-4. Nhấn tổ hợp phím mới của bạn
-5. Click "OK"
-
-**Lý do thay đổi mặc định:**
-- `Cmd+Shift+C` / `Ctrl+Shift+C` conflict với DevTools
-- `Alt+Shift+C` ít conflict hơn
-- Bạn có thể chọn bất kỳ phím nào!
-
-### Thay đổi text context menu
-Sửa trong `background.js`:
-```javascript
-chrome.contextMenus.create({
-  id: 'smartCopy',
-  title: 'Text của bạn ở đây',  // Thay đổi text
-  contexts: ['selection']
-});
-```
-
-### Tùy chỉnh thông báo
-Sửa style trong `content.js` tại hàm `showNotification()`.
-
-## 🐛 Troubleshooting
-
-### Extension không hoạt động
-- Đảm bảo bạn đã **reload** extension sau khi thay đổi code
-- Mở Console (`F12`) để xem errors
-- Kiểm tra permissions trong `manifest.json`
-
-### Không copy được hình ảnh
-- Một số website chặn hotlinking hình ảnh
-- Hình ảnh có thể cần authentication
-- Thử copy trên website khác để test
-
-### Format bị mất khi dán
-- Đảm bảo ứng dụng đích hỗ trợ HTML paste
-- Thử dán với `Ctrl+V` thay vì `Ctrl+Shift+V`
-- Google Docs: Dùng **"Paste"** thay vì "Paste without formatting"
-
-### Icon không hiển thị
-- Tạo file PNG từ SVG (xem phần Cài đặt)
-- Hoặc update `manifest.json` để dùng SVG trực tiếp
-- Reload extension sau khi thay đổi
-
-## 📝 Notes
-
-- Extension chỉ hoạt động trên các trang web thông thường (không hoạt động trên `chrome://` pages)
-- Clipboard API yêu cầu HTTPS hoặc localhost
-- Một số website có thể chặn clipboard access
-- Manifest V3 được sử dụng (phiên bản mới nhất của Chrome Extensions)
-
-## 🔄 Updates & Improvements
-
-### Version 1.2.0 (Current)
-- ✅ **Phím tắt tùy chỉnh** (Alt+Shift+C mặc định)
-- ✅ **Settings page** với options
-- ✅ **2 chế độ hình ảnh**: Plain URL hoặc Hyperlink
-- ✅ **Quick toggle** trong popup
-- ✅ Chrome Storage API integration
-- ✅ Keyboard commands API
-
-### Version 1.1.0
-- ✅ Copy nội dung với format HTML
-- ✅ Hình ảnh → Link text
-- ✅ Context menu integration
-- ✅ Popup UI
-
-### Version 1.0.0
-- ✅ Initial release
-
-### Planned Features
-- [ ] Lưu lịch sử copy
-- [ ] Export to Markdown
-- [ ] Custom styles cho paste
-- [ ] Batch copy multiple selections
-- [ ] Multi-language support
-
-## 📄 License
+## License
 
 Free to use and modify. No attribution required.
-
-## 🤝 Contributing
-
-Feel free to submit issues and pull requests!
-
-## 📧 Support
-
-Nếu bạn gặp vấn đề hoặc có câu hỏi, hãy tạo issue trên GitHub repo.
-
----
-
-**Enjoy copying with Smart Copy! 🎉**
